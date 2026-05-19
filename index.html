@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>timeline</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/xlogin"></script>
+</head>
+<body>
+
+  <header class="appbar">
+    <div class="appbar-inner">
+      <span class="appbar-logo">timeline</span>
+      <span class="appbar-sub">your wall on the open web</span>
+      <span class="appbar-status" id="ws-status" title="connecting…"></span>
+      <span class="appbar-id" id="topbar-id" hidden></span>
+    </div>
+  </header>
+
+  <main class="page">
+
+    <section class="composer" id="composer">
+      <div class="composer-top">
+        <span class="composer-avatar" id="composer-avatar"></span>
+        <textarea
+          id="composer-input"
+          class="composer-input"
+          placeholder="What's on your mind?"
+          rows="1"
+          autocomplete="off"
+          spellcheck="true"
+        ></textarea>
+      </div>
+      <div class="composer-bar">
+        <span class="composer-where" id="composer-where">—</span>
+        <button class="post-btn" id="composer-send" disabled>Post</button>
+      </div>
+    </section>
+
+    <section class="feed" id="feed">
+      <ol class="posts" id="posts"></ol>
+      <div class="feed-empty" id="feed-empty">
+        <strong id="empty-title">No posts yet.</strong>
+        <p id="empty-body">Log in (top right) to start your timeline on this pod.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="toast" id="toast" hidden>
+    <span class="toast-msg" id="toast-msg"></span>
+    <button class="toast-close" id="toast-close" title="Dismiss">×</button>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
